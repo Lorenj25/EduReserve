@@ -13,7 +13,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
-import { Building2, Package, Calendar, Download, Plus, Pencil, Trash2, AlertTriangle, FileText } from 'lucide-react';
+import { Building2, Package, Calendar, Download, Plus, Pencil, Trash2, AlertTriangle, FileText, MapPin, Users, Clock, Tag } from 'lucide-react';
 import { toast } from 'sonner';
 
 // Types
@@ -472,415 +472,523 @@ export default function EduReserveDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background p-4 md:p-8">
-        <div className="max-w-7xl mx-auto space-y-6">
-          <Skeleton className="h-8 w-64" />
-          <div className="grid gap-4 md:grid-cols-3">
-            <Skeleton className="h-32" />
-            <Skeleton className="h-32" />
-            <Skeleton className="h-32" />
+      <div className="min-h-screen relative">
+        {/* Background with blur */}
+        <div
+          className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url(/background.png)',
+            filter: 'blur(8px)',
+            transform: 'scale(1.05)',
+          }}
+        />
+        <div className="fixed inset-0 bg-gradient-to-br from-slate-900/80 via-purple-900/70 to-slate-900/80" />
+
+        {/* Content */}
+        <div className="relative z-10 p-4 md:p-8">
+          <div className="max-w-7xl mx-auto space-y-6">
+            <Skeleton className="h-12 w-80 mx-auto" />
+            <div className="grid gap-4 md:grid-cols-3">
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader><Skeleton className="h-6 w-32" /></CardHeader>
+                <CardContent><Skeleton className="h-10 w-20" /></CardContent>
+              </Card>
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader><Skeleton className="h-6 w-32" /></CardHeader>
+                <CardContent><Skeleton className="h-10 w-20" /></CardContent>
+              </Card>
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader><Skeleton className="h-6 w-32" /></CardHeader>
+                <CardContent><Skeleton className="h-10 w-20" /></CardContent>
+              </Card>
+            </div>
+            <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+              <CardContent className="pt-6"><Skeleton className="h-96 w-full" /></CardContent>
+            </Card>
           </div>
-          <Skeleton className="h-96" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Low Stock Alerts */}
-      {lowStockAlerts.length > 0 && (
-        <div className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          {lowStockAlerts.map((alert, idx) => (
-            <Alert key={idx} className="border-orange-500/50 bg-orange-500/10">
-              <AlertTriangle className="h-4 w-4 text-orange-500" />
-              <AlertDescription className="text-orange-700 dark:text-orange-300">
-                ⚠️ Low stock alert: {alert.name} has only {alert.quantity} {alert.quantity === 1 ? 'unit' : 'units'} left!
-              </AlertDescription>
-            </Alert>
-          ))}
-        </div>
-      )}
+    <div className="min-h-screen relative flex flex-col">
+      {/* Background with blur */}
+      <div
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url(/background.png)',
+          filter: 'blur(12px)',
+          transform: 'scale(1.1)',
+        }}
+      />
+      <div className="fixed inset-0 bg-gradient-to-br from-slate-900/85 via-purple-900/75 to-indigo-900/85" />
 
-      {/* Header */}
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold flex items-center gap-3">
-            <FileText className="h-8 w-8 text-primary" />
-            EduReserve
-          </h1>
-          <p className="text-muted-foreground mt-2">School Facility & Equipment Booking System</p>
-        </div>
-      </header>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col min-h-screen">
+        {/* Low Stock Alerts */}
+        {lowStockAlerts.length > 0 && (
+          <div className="border-b bg-amber-500/95 backdrop-blur-xl">
+            {lowStockAlerts.map((alert, idx) => (
+              <Alert key={idx} className="border-amber-600/50 bg-transparent">
+                <AlertTriangle className="h-4 w-4 text-amber-100" />
+                <AlertDescription className="text-amber-50 font-medium">
+                  ⚠️ Low stock alert: {alert.name} has only {alert.quantity} {alert.quantity === 1 ? 'unit' : 'units'} left!
+                </AlertDescription>
+              </Alert>
+            ))}
+          </div>
+        )}
 
-      {/* Main Content */}
-      <main className="flex-1 container mx-auto px-4 py-6">
-        {/* Dashboard Statistics */}
-        <div className="grid gap-4 md:grid-cols-3 mb-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Facilities</CardTitle>
-              <Building2 className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{facilities.length}</div>
-            </CardContent>
-          </Card>
+        {/* Header */}
+        <header className="border-b border-white/20 backdrop-blur-xl bg-white/5">
+          <div className="container mx-auto px-4 py-8">
+            <div className="text-center">
+              <h1 className="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 flex items-center justify-center gap-4 mb-3">
+                <FileText className="h-12 w-12 text-purple-400" />
+                EduReserve
+              </h1>
+              <p className="text-lg md:text-xl text-white/80 font-light">
+                School Facility & Equipment Booking System
+              </p>
+            </div>
+          </div>
+        </header>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Equipment</CardTitle>
-              <Package className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{equipment.length}</div>
-            </CardContent>
-          </Card>
+        {/* Main Content */}
+        <main className="flex-1 container mx-auto px-4 py-8">
+          {/* Dashboard Statistics */}
+          <div className="grid gap-6 md:grid-cols-3 mb-8">
+            <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl hover:shadow-purple-500/20 hover:scale-[1.02] transition-all duration-300 group">
+              <CardHeader className="flex flex-row items-center justify-between pb-3">
+                <CardTitle className="text-white font-semibold">Total Facilities</CardTitle>
+                <div className="p-3 rounded-full bg-purple-500/20 group-hover:bg-purple-500/30 transition-colors">
+                  <Building2 className="h-5 w-5 text-purple-300" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300">
+                  {facilities.length}
+                </div>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Upcoming Bookings</CardTitle>
-              <Calendar className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{bookings.length}</div>
-            </CardContent>
-          </Card>
-        </div>
+            <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl hover:shadow-blue-500/20 hover:scale-[1.02] transition-all duration-300 group">
+              <CardHeader className="flex flex-row items-center justify-between pb-3">
+                <CardTitle className="text-white font-semibold">Total Equipment</CardTitle>
+                <div className="p-3 rounded-full bg-blue-500/20 group-hover:bg-blue-500/30 transition-colors">
+                  <Package className="h-5 w-5 text-blue-300" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300">
+                  {equipment.length}
+                </div>
+              </CardContent>
+            </Card>
 
-        {/* Tabs */}
-        <Tabs defaultValue="bookings" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="bookings">Bookings</TabsTrigger>
-            <TabsTrigger value="facilities">Facilities</TabsTrigger>
-            <TabsTrigger value="equipment">Equipment</TabsTrigger>
-          </TabsList>
+            <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl hover:shadow-amber-500/20 hover:scale-[1.02] transition-all duration-300 group">
+              <CardHeader className="flex flex-row items-center justify-between pb-3">
+                <CardTitle className="text-white font-semibold">Upcoming Bookings</CardTitle>
+                <div className="p-3 rounded-full bg-amber-500/20 group-hover:bg-amber-500/30 transition-colors">
+                  <Calendar className="h-5 w-5 text-amber-300" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-300">
+                  {bookings.length}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
-          {/* Bookings Tab */}
-          <TabsContent value="bookings">
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle>Bookings Management</CardTitle>
-                    <CardDescription>View, create, and manage resource bookings</CardDescription>
+          {/* Tabs */}
+          <Tabs defaultValue="bookings" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-3 bg-white/10 backdrop-blur-xl border border-white/20 h-14">
+              <TabsTrigger value="bookings" className="text-white data-[state=active]:bg-purple-500/30 data-[state=active]:text-white transition-all">
+                <Calendar className="h-4 w-4 mr-2" />
+                Bookings
+              </TabsTrigger>
+              <TabsTrigger value="facilities" className="text-white data-[state=active]:bg-blue-500/30 data-[state=active]:text-white transition-all">
+                <Building2 className="h-4 w-4 mr-2" />
+                Facilities
+              </TabsTrigger>
+              <TabsTrigger value="equipment" className="text-white data-[state=active]:bg-amber-500/30 data-[state=active]:text-white transition-all">
+                <Package className="h-4 w-4 mr-2" />
+                Equipment
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Bookings Tab */}
+            <TabsContent value="bookings">
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader>
+                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-2xl text-white font-bold">Bookings Management</CardTitle>
+                      <CardDescription className="text-white/70">View, create, and manage resource bookings</CardDescription>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" onClick={exportToCSV} className="bg-white/10 hover:bg-white/20 text-white border-white/20">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export CSV
+                      </Button>
+                      <Button onClick={() => { setEditingBooking(null); resetBookingForm(); setBookingDialog(true); }} className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg hover:shadow-purple-500/50">
+                        <Plus className="h-4 w-4 mr-2" />
+                        New Booking
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    <Button variant="outline" onClick={exportToCSV}>
-                      <Download className="h-4 w-4 mr-2" />
-                      Export CSV
-                    </Button>
-                    <Button onClick={() => { setEditingBooking(null); resetBookingForm(); setBookingDialog(true); }}>
+                </CardHeader>
+                <CardContent>
+                  <div className="rounded-md border border-white/10 overflow-hidden bg-white/5">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="border-white/10 bg-white/5 hover:bg-white/10">
+                          <TableHead className="text-white font-semibold">Control ID</TableHead>
+                          <TableHead className="text-white font-semibold">Resource</TableHead>
+                          <TableHead className="text-white font-semibold">Type</TableHead>
+                          <TableHead className="text-white font-semibold">Booked By</TableHead>
+                          <TableHead className="text-white font-semibold">Date</TableHead>
+                          <TableHead className="text-white font-semibold">Time</TableHead>
+                          <TableHead className="text-white font-semibold">Purpose</TableHead>
+                          <TableHead className="text-white font-semibold">Status</TableHead>
+                          <TableHead className="text-right text-white font-semibold">Actions</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {bookings.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={9} className="text-center text-white/60 py-12">
+                              <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                              <p className="text-lg">No bookings found</p>
+                              <p className="text-sm">Create your first booking to get started</p>
+                            </TableCell>
+                          </TableRow>
+                        ) : (
+                          bookings.map((booking) => (
+                            <TableRow key={booking.id} className="border-white/5 hover:bg-white/5 transition-colors">
+                              <TableCell className="font-mono text-sm text-purple-300 font-semibold">{booking.controlId}</TableCell>
+                              <TableCell className="text-white font-medium">{booking.resourceName}</TableCell>
+                              <TableCell>
+                                <Badge variant={booking.resourceType === 'facility' ? 'default' : 'secondary'} className="bg-purple-500/20 text-purple-200 hover:bg-purple-500/30">
+                                  {booking.resourceType}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-white/90">{booking.bookedBy}</TableCell>
+                              <TableCell className="text-white/90">{booking.date}</TableCell>
+                              <TableCell className="text-white/90">{booking.startTime} - {booking.endTime}</TableCell>
+                              <TableCell className="text-white/90">{booking.purpose}</TableCell>
+                              <TableCell>
+                                <Badge variant={booking.status === 'Confirmed' ? 'default' : 'outline'} className="bg-green-500/20 text-green-200 hover:bg-green-500/30 border-green-500/30">
+                                  {booking.status}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <div className="flex justify-end gap-2">
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => handleEditBooking(booking)}
+                                    className="text-blue-300 hover:text-blue-200 hover:bg-blue-500/20"
+                                  >
+                                    <Pencil className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setDeleteDialog({ open: true, type: 'booking', id: booking.id })}
+                                    className="text-red-300 hover:text-red-200 hover:bg-red-500/20"
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Facilities Tab */}
+            <TabsContent value="facilities">
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader>
+                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-2xl text-white font-bold">Facilities Management</CardTitle>
+                      <CardDescription className="text-white/70">Manage school facilities like labs, halls, and rooms</CardDescription>
+                    </div>
+                    <Button onClick={() => { setEditingFacility(null); resetFacilityForm(); setFacilityDialog(true); }} className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg hover:shadow-blue-500/50">
                       <Plus className="h-4 w-4 mr-2" />
-                      New Booking
+                      New Facility
                     </Button>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="rounded-md border">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Control ID</TableHead>
-                        <TableHead>Resource</TableHead>
-                        <TableHead>Type</TableHead>
-                        <TableHead>Booked By</TableHead>
-                        <TableHead>Date</TableHead>
-                        <TableHead>Time</TableHead>
-                        <TableHead>Purpose</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {bookings.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={9} className="text-center text-muted-foreground">
-                            No bookings found. Create your first booking to get started.
-                          </TableCell>
+                </CardHeader>
+                <CardContent>
+                  <div className="rounded-md border border-white/10 overflow-hidden bg-white/5">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="border-white/10 bg-white/5 hover:bg-white/10">
+                          <TableHead className="text-white font-semibold">Control ID</TableHead>
+                          <TableHead className="text-white font-semibold">Name</TableHead>
+                          <TableHead className="text-white font-semibold">Type</TableHead>
+                          <TableHead className="text-white font-semibold">Capacity</TableHead>
+                          <TableHead className="text-white font-semibold">Location</TableHead>
+                          <TableHead className="text-white font-semibold">Status</TableHead>
+                          <TableHead className="text-right text-white font-semibold">Actions</TableHead>
                         </TableRow>
-                      ) : (
-                        bookings.map((booking) => (
-                          <TableRow key={booking.id}>
-                            <TableCell className="font-mono text-sm">{booking.controlId}</TableCell>
-                            <TableCell className="font-medium">{booking.resourceName}</TableCell>
-                            <TableCell>
-                              <Badge variant={booking.resourceType === 'facility' ? 'default' : 'secondary'}>
-                                {booking.resourceType}
-                              </Badge>
-                            </TableCell>
-                            <TableCell>{booking.bookedBy}</TableCell>
-                            <TableCell>{booking.date}</TableCell>
-                            <TableCell>{booking.startTime} - {booking.endTime}</TableCell>
-                            <TableCell>{booking.purpose}</TableCell>
-                            <TableCell>
-                              <Badge variant={booking.status === 'Confirmed' ? 'default' : 'outline'}>
-                                {booking.status}
-                              </Badge>
-                            </TableCell>
-                            <TableCell className="text-right">
-                              <div className="flex justify-end gap-2">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => handleEditBooking(booking)}
-                                >
-                                  <Pencil className="h-4 w-4" />
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => setDeleteDialog({ open: true, type: 'booking', id: booking.id })}
-                                >
-                                  <Trash2 className="h-4 w-4 text-destructive" />
-                                </Button>
-                              </div>
+                      </TableHeader>
+                      <TableBody>
+                        {facilities.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={7} className="text-center text-white/60 py-12">
+                              <Building2 className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                              <p className="text-lg">No facilities found</p>
+                              <p className="text-sm">Add your first facility to get started</p>
                             </TableCell>
                           </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Facilities Tab */}
-          <TabsContent value="facilities">
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle>Facilities Management</CardTitle>
-                    <CardDescription>Manage school facilities like labs, halls, and rooms</CardDescription>
+                        ) : (
+                          facilities.map((facility) => (
+                            <TableRow key={facility.id} className="border-white/5 hover:bg-white/5 transition-colors">
+                              <TableCell className="font-mono text-sm text-blue-300 font-semibold">{facility.controlId}</TableCell>
+                              <TableCell className="text-white font-medium">{facility.name}</TableCell>
+                              <TableCell className="text-white/90">{facility.type}</TableCell>
+                              <TableCell className="text-white/90">
+                                <div className="flex items-center gap-2">
+                                  <Users className="h-4 w-4 text-blue-300" />
+                                  {facility.capacity}
+                                </div>
+                              </TableCell>
+                              <TableCell className="text-white/90">
+                                <div className="flex items-center gap-2">
+                                  <MapPin className="h-4 w-4 text-blue-300" />
+                                  {facility.location}
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <Badge
+                                  variant={
+                                    facility.status === 'Available' ? 'default' :
+                                    facility.status === 'Under Maintenance' ? 'secondary' : 'destructive'
+                                  }
+                                  className={
+                                    facility.status === 'Available' ? 'bg-green-500/20 text-green-200 hover:bg-green-500/30' :
+                                    facility.status === 'Under Maintenance' ? 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/30' :
+                                    'bg-red-500/20 text-red-200 hover:bg-red-500/30'
+                                  }
+                                >
+                                  {facility.status}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <div className="flex justify-end gap-2">
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => handleEditFacility(facility)}
+                                    className="text-blue-300 hover:text-blue-200 hover:bg-blue-500/20"
+                                  >
+                                    <Pencil className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setDeleteDialog({ open: true, type: 'facility', id: facility.id })}
+                                    className="text-red-300 hover:text-red-200 hover:bg-red-500/20"
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
                   </div>
-                  <Button onClick={() => { setEditingFacility(null); resetFacilityForm(); setFacilityDialog(true); }}>
-                    <Plus className="h-4 w-4 mr-2" />
-                    New Facility
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="rounded-md border">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Control ID</TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Type</TableHead>
-                        <TableHead>Capacity</TableHead>
-                        <TableHead>Location</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {facilities.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={7} className="text-center text-muted-foreground">
-                            No facilities found. Add your first facility to get started.
-                          </TableCell>
-                        </TableRow>
-                      ) : (
-                        facilities.map((facility) => (
-                          <TableRow key={facility.id}>
-                            <TableCell className="font-mono text-sm">{facility.controlId}</TableCell>
-                            <TableCell className="font-medium">{facility.name}</TableCell>
-                            <TableCell>{facility.type}</TableCell>
-                            <TableCell>{facility.capacity}</TableCell>
-                            <TableCell>{facility.location}</TableCell>
-                            <TableCell>
-                              <Badge
-                                variant={
-                                  facility.status === 'Available' ? 'default' :
-                                  facility.status === 'Under Maintenance' ? 'secondary' : 'destructive'
-                                }
-                              >
-                                {facility.status}
-                              </Badge>
-                            </TableCell>
-                            <TableCell className="text-right">
-                              <div className="flex justify-end gap-2">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => handleEditFacility(facility)}
-                                >
-                                  <Pencil className="h-4 w-4" />
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => setDeleteDialog({ open: true, type: 'facility', id: facility.id })}
-                                >
-                                  <Trash2 className="h-4 w-4 text-destructive" />
-                                </Button>
-                              </div>
-                            </TableCell>
-                          </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-          {/* Equipment Tab */}
-          <TabsContent value="equipment">
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle>Equipment Management</CardTitle>
-                    <CardDescription>Manage movable equipment like projectors, laptops, and microscopes</CardDescription>
+            {/* Equipment Tab */}
+            <TabsContent value="equipment">
+              <Card className="backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
+                <CardHeader>
+                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-2xl text-white font-bold">Equipment Management</CardTitle>
+                      <CardDescription className="text-white/70">Manage movable equipment like projectors, laptops, and microscopes</CardDescription>
+                    </div>
+                    <Button onClick={() => { setEditingEquipment(null); resetEquipmentForm(); setEquipmentDialog(true); }} className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-lg hover:shadow-amber-500/50">
+                      <Plus className="h-4 w-4 mr-2" />
+                      New Equipment
+                    </Button>
                   </div>
-                  <Button onClick={() => { setEditingEquipment(null); resetEquipmentForm(); setEquipmentDialog(true); }}>
-                    <Plus className="h-4 w-4 mr-2" />
-                    New Equipment
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="rounded-md border">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Control ID</TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Category</TableHead>
-                        <TableHead>Total Qty</TableHead>
-                        <TableHead>Available</TableHead>
-                        <TableHead>Condition</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {equipment.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={7} className="text-center text-muted-foreground">
-                            No equipment found. Add your first equipment to get started.
-                          </TableCell>
+                </CardHeader>
+                <CardContent>
+                  <div className="rounded-md border border-white/10 overflow-hidden bg-white/5">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="border-white/10 bg-white/5 hover:bg-white/10">
+                          <TableHead className="text-white font-semibold">Control ID</TableHead>
+                          <TableHead className="text-white font-semibold">Name</TableHead>
+                          <TableHead className="text-white font-semibold">Category</TableHead>
+                          <TableHead className="text-white font-semibold">Total Qty</TableHead>
+                          <TableHead className="text-white font-semibold">Available</TableHead>
+                          <TableHead className="text-white font-semibold">Condition</TableHead>
+                          <TableHead className="text-right text-white font-semibold">Actions</TableHead>
                         </TableRow>
-                      ) : (
-                        equipment.map((eq) => (
-                          <TableRow key={eq.id}>
-                            <TableCell className="font-mono text-sm">{eq.controlId}</TableCell>
-                            <TableCell className="font-medium">{eq.name}</TableCell>
-                            <TableCell>{eq.category}</TableCell>
-                            <TableCell>{eq.quantity}</TableCell>
-                            <TableCell>
-                              <Badge variant={eq.availableQuantity <= 2 ? 'destructive' : 'default'}>
-                                {eq.availableQuantity}
-                              </Badge>
-                            </TableCell>
-                            <TableCell>{eq.condition}</TableCell>
-                            <TableCell className="text-right">
-                              <div className="flex justify-end gap-2">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => handleEditEquipment(eq)}
-                                >
-                                  <Pencil className="h-4 w-4" />
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => setDeleteDialog({ open: true, type: 'equipment', id: eq.id })}
-                                >
-                                  <Trash2 className="h-4 w-4 text-destructive" />
-                                </Button>
-                              </div>
+                      </TableHeader>
+                      <TableBody>
+                        {equipment.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={7} className="text-center text-white/60 py-12">
+                              <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                              <p className="text-lg">No equipment found</p>
+                              <p className="text-sm">Add your first equipment to get started</p>
                             </TableCell>
                           </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </main>
+                        ) : (
+                          equipment.map((eq) => (
+                            <TableRow key={eq.id} className="border-white/5 hover:bg-white/5 transition-colors">
+                              <TableCell className="font-mono text-sm text-amber-300 font-semibold">{eq.controlId}</TableCell>
+                              <TableCell className="text-white font-medium">{eq.name}</TableCell>
+                              <TableCell className="text-white/90">
+                                <div className="flex items-center gap-2">
+                                  <Tag className="h-4 w-4 text-amber-300" />
+                                  {eq.category}
+                                </div>
+                              </TableCell>
+                              <TableCell className="text-white/90">{eq.quantity}</TableCell>
+                              <TableCell>
+                                <Badge variant={eq.availableQuantity <= 2 ? 'destructive' : 'default'} className={eq.availableQuantity <= 2 ? 'bg-red-500/20 text-red-200 hover:bg-red-500/30' : 'bg-green-500/20 text-green-200 hover:bg-green-500/30'}>
+                                  {eq.availableQuantity}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-white/90">{eq.condition}</TableCell>
+                              <TableCell className="text-right">
+                                <div className="flex justify-end gap-2">
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => handleEditEquipment(eq)}
+                                    className="text-blue-300 hover:text-blue-200 hover:bg-blue-500/20"
+                                  >
+                                    <Pencil className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setDeleteDialog({ open: true, type: 'equipment', id: eq.id })}
+                                    className="text-red-300 hover:text-red-200 hover:bg-red-500/20"
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </main>
 
-      {/* Footer */}
-      <footer className="border-t py-4 mt-auto">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          EduReserve - School Facility & Equipment Booking System
-        </div>
-      </footer>
+        {/* Footer */}
+        <footer className="border-t border-white/20 backdrop-blur-xl bg-white/5 py-6 mt-auto">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-white/70">
+              EduReserve - School Facility & Equipment Booking System
+            </p>
+            <p className="text-white/50 text-sm mt-1">
+              Built with Next.js 16 + TypeScript + Tailwind CSS
+            </p>
+          </div>
+        </footer>
+      </div>
 
       {/* Facility Dialog */}
       <Dialog open={facilityDialog} onOpenChange={setFacilityDialog}>
-        <DialogContent>
+        <DialogContent className="backdrop-blur-2xl bg-slate-900/95 border border-white/20 text-white">
           <DialogHeader>
-            <DialogTitle>{editingFacility ? 'Edit Facility' : 'New Facility'}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+              {editingFacility ? 'Edit Facility' : 'New Facility'}
+            </DialogTitle>
+            <DialogDescription className="text-white/70">
               {editingFacility ? 'Update the facility information' : 'Add a new facility to the system'}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="facility-controlId">Control ID</Label>
+              <Label htmlFor="facility-controlId" className="text-white">Control ID</Label>
               <Input
                 id="facility-controlId"
                 value={facilityForm.controlId}
                 onChange={(e) => setFacilityForm({ ...facilityForm, controlId: e.target.value })}
                 placeholder="e.g., F006 (Leave empty for auto-generation)"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="facility-name">Name *</Label>
+              <Label htmlFor="facility-name" className="text-white">Name *</Label>
               <Input
                 id="facility-name"
                 value={facilityForm.name}
                 onChange={(e) => setFacilityForm({ ...facilityForm, name: e.target.value })}
                 placeholder="e.g., Computer Lab A"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="facility-type">Type *</Label>
+              <Label htmlFor="facility-type" className="text-white">Type *</Label>
               <Input
                 id="facility-type"
                 value={facilityForm.type}
                 onChange={(e) => setFacilityForm({ ...facilityForm, type: e.target.value })}
                 placeholder="e.g., Lab, Hall, Room"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="facility-capacity">Capacity *</Label>
+              <Label htmlFor="facility-capacity" className="text-white">Capacity *</Label>
               <Input
                 id="facility-capacity"
                 type="number"
                 value={facilityForm.capacity}
                 onChange={(e) => setFacilityForm({ ...facilityForm, capacity: e.target.value })}
                 placeholder="e.g., 30"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="facility-location">Location *</Label>
+              <Label htmlFor="facility-location" className="text-white">Location *</Label>
               <Input
                 id="facility-location"
                 value={facilityForm.location}
                 onChange={(e) => setFacilityForm({ ...facilityForm, location: e.target.value })}
                 placeholder="e.g., Building 2, Floor 1"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="facility-status">Status</Label>
+              <Label htmlFor="facility-status" className="text-white">Status</Label>
               <Select
                 value={facilityForm.status}
                 onValueChange={(value) => setFacilityForm({ ...facilityForm, status: value })}
               >
-                <SelectTrigger id="facility-status">
+                <SelectTrigger id="facility-status" className="bg-white/10 border-white/20 text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-900/95 border border-white/20 text-white">
                   <SelectItem value="Available">Available</SelectItem>
                   <SelectItem value="Under Maintenance">Under Maintenance</SelectItem>
                   <SelectItem value="Booked">Booked</SelectItem>
@@ -889,10 +997,10 @@ export default function EduReserveDashboard() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setFacilityDialog(false)}>
+            <Button variant="outline" onClick={() => setFacilityDialog(false)} className="bg-white/10 text-white border-white/20 hover:bg-white/20">
               Cancel
             </Button>
-            <Button onClick={handleSaveFacility} disabled={submitting}>
+            <Button onClick={handleSaveFacility} disabled={submitting} className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white">
               {submitting ? 'Saving...' : editingFacility ? 'Update' : 'Create'}
             </Button>
           </DialogFooter>
@@ -901,61 +1009,67 @@ export default function EduReserveDashboard() {
 
       {/* Equipment Dialog */}
       <Dialog open={equipmentDialog} onOpenChange={setEquipmentDialog}>
-        <DialogContent>
+        <DialogContent className="backdrop-blur-2xl bg-slate-900/95 border border-white/20 text-white">
           <DialogHeader>
-            <DialogTitle>{editingEquipment ? 'Edit Equipment' : 'New Equipment'}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
+              {editingEquipment ? 'Edit Equipment' : 'New Equipment'}
+            </DialogTitle>
+            <DialogDescription className="text-white/70">
               {editingEquipment ? 'Update the equipment information' : 'Add new equipment to the system'}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="equipment-controlId">Control ID</Label>
+              <Label htmlFor="equipment-controlId" className="text-white">Control ID</Label>
               <Input
                 id="equipment-controlId"
                 value={equipmentForm.controlId}
                 onChange={(e) => setEquipmentForm({ ...equipmentForm, controlId: e.target.value })}
                 placeholder="e.g., E006 (Leave empty for auto-generation)"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-amber-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="equipment-name">Name *</Label>
+              <Label htmlFor="equipment-name" className="text-white">Name *</Label>
               <Input
                 id="equipment-name"
                 value={equipmentForm.name}
                 onChange={(e) => setEquipmentForm({ ...equipmentForm, name: e.target.value })}
                 placeholder="e.g., Epson Projector X200"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-amber-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="equipment-category">Category *</Label>
+              <Label htmlFor="equipment-category" className="text-white">Category *</Label>
               <Input
                 id="equipment-category"
                 value={equipmentForm.category}
                 onChange={(e) => setEquipmentForm({ ...equipmentForm, category: e.target.value })}
                 placeholder="e.g., Audio-Visual"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-amber-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="equipment-quantity">Quantity *</Label>
+              <Label htmlFor="equipment-quantity" className="text-white">Quantity *</Label>
               <Input
                 id="equipment-quantity"
                 type="number"
                 value={equipmentForm.quantity}
                 onChange={(e) => setEquipmentForm({ ...equipmentForm, quantity: e.target.value })}
                 placeholder="e.g., 5"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-amber-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="equipment-condition">Condition</Label>
+              <Label htmlFor="equipment-condition" className="text-white">Condition</Label>
               <Select
                 value={equipmentForm.condition}
                 onValueChange={(value) => setEquipmentForm({ ...equipmentForm, condition: value })}
               >
-                <SelectTrigger id="equipment-condition">
+                <SelectTrigger id="equipment-condition" className="bg-white/10 border-white/20 text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-900/95 border border-white/20 text-white">
                   <SelectItem value="Good">Good</SelectItem>
                   <SelectItem value="Fair">Fair</SelectItem>
                   <SelectItem value="Poor">Poor</SelectItem>
@@ -964,10 +1078,10 @@ export default function EduReserveDashboard() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEquipmentDialog(false)}>
+            <Button variant="outline" onClick={() => setEquipmentDialog(false)} className="bg-white/10 text-white border-white/20 hover:bg-white/20">
               Cancel
             </Button>
-            <Button onClick={handleSaveEquipment} disabled={submitting}>
+            <Button onClick={handleSaveEquipment} disabled={submitting} className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white">
               {submitting ? 'Saving...' : editingEquipment ? 'Update' : 'Create'}
             </Button>
           </DialogFooter>
@@ -976,49 +1090,52 @@ export default function EduReserveDashboard() {
 
       {/* Booking Dialog */}
       <Dialog open={bookingDialog} onOpenChange={setBookingDialog}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="backdrop-blur-2xl bg-slate-900/95 border border-white/20 text-white max-w-2xl">
           <DialogHeader>
-            <DialogTitle>{editingBooking ? 'Edit Booking' : 'New Booking'}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              {editingBooking ? 'Edit Booking' : 'New Booking'}
+            </DialogTitle>
+            <DialogDescription className="text-white/70">
               {editingBooking ? 'Update the booking details' : 'Create a new booking for a facility or equipment'}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="booking-controlId">Control ID</Label>
+              <Label htmlFor="booking-controlId" className="text-white">Control ID</Label>
               <Input
                 id="booking-controlId"
                 value={bookingForm.controlId}
                 onChange={(e) => setBookingForm({ ...bookingForm, controlId: e.target.value })}
                 placeholder="e.g., B001 (Leave empty for auto-generation)"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-purple-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="booking-resource-type">Resource Type *</Label>
+              <Label htmlFor="booking-resource-type" className="text-white">Resource Type *</Label>
               <Select
                 value={bookingForm.resourceType}
                 onValueChange={(value) => setBookingForm({ ...bookingForm, resourceType: value, resourceId: '', resourceName: '' })}
               >
-                <SelectTrigger id="booking-resource-type">
+                <SelectTrigger id="booking-resource-type" className="bg-white/10 border-white/20 text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-900/95 border border-white/20 text-white">
                   <SelectItem value="facility">Facility</SelectItem>
                   <SelectItem value="equipment">Equipment</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="booking-resource">Resource *</Label>
+              <Label htmlFor="booking-resource" className="text-white">Resource *</Label>
               <Select
                 value={bookingForm.resourceId}
                 onValueChange={handleResourceChange}
                 disabled={!bookingForm.resourceType}
               >
-                <SelectTrigger id="booking-resource">
+                <SelectTrigger id="booking-resource" className="bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder={bookingForm.resourceType === 'facility' ? 'Select a facility' : 'Select equipment'} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-900/95 border border-white/20 text-white">
                   {bookingForm.resourceType === 'facility' ? (
                     facilities.filter(f => f.status === 'Available').map((f) => (
                       <SelectItem key={f.id} value={f.id}>{f.name} ({f.type})</SelectItem>
@@ -1032,62 +1149,67 @@ export default function EduReserveDashboard() {
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="booking-booked-by">Booked By *</Label>
+              <Label htmlFor="booking-booked-by" className="text-white">Booked By *</Label>
               <Input
                 id="booking-booked-by"
                 value={bookingForm.bookedBy}
                 onChange={(e) => setBookingForm({ ...bookingForm, bookedBy: e.target.value })}
                 placeholder="e.g., Dr. Smith"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-purple-400"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="booking-purpose">Purpose *</Label>
+              <Label htmlFor="booking-purpose" className="text-white">Purpose *</Label>
               <Input
                 id="booking-purpose"
                 value={bookingForm.purpose}
                 onChange={(e) => setBookingForm({ ...bookingForm, purpose: e.target.value })}
                 placeholder="e.g., Midterm exam"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-purple-400"
               />
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="grid gap-2">
-                <Label htmlFor="booking-date">Date *</Label>
+                <Label htmlFor="booking-date" className="text-white">Date *</Label>
                 <Input
                   id="booking-date"
                   type="date"
                   value={bookingForm.date}
                   onChange={(e) => setBookingForm({ ...bookingForm, date: e.target.value })}
+                  className="bg-white/10 border-white/20 text-white focus:border-purple-400"
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="booking-start-time">Start Time *</Label>
+                <Label htmlFor="booking-start-time" className="text-white">Start Time *</Label>
                 <Input
                   id="booking-start-time"
                   type="time"
                   value={bookingForm.startTime}
                   onChange={(e) => setBookingForm({ ...bookingForm, startTime: e.target.value })}
+                  className="bg-white/10 border-white/20 text-white focus:border-purple-400"
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="booking-end-time">End Time *</Label>
+                <Label htmlFor="booking-end-time" className="text-white">End Time *</Label>
                 <Input
                   id="booking-end-time"
                   type="time"
                   value={bookingForm.endTime}
                   onChange={(e) => setBookingForm({ ...bookingForm, endTime: e.target.value })}
+                  className="bg-white/10 border-white/20 text-white focus:border-purple-400"
                 />
               </div>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="booking-status">Status</Label>
+              <Label htmlFor="booking-status" className="text-white">Status</Label>
               <Select
                 value={bookingForm.status}
                 onValueChange={(value) => setBookingForm({ ...bookingForm, status: value })}
               >
-                <SelectTrigger id="booking-status">
+                <SelectTrigger id="booking-status" className="bg-white/10 border-white/20 text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-900/95 border border-white/20 text-white">
                   <SelectItem value="Confirmed">Confirmed</SelectItem>
                   <SelectItem value="Pending">Pending</SelectItem>
                   <SelectItem value="Cancelled">Cancelled</SelectItem>
@@ -1096,10 +1218,10 @@ export default function EduReserveDashboard() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setBookingDialog(false)}>
+            <Button variant="outline" onClick={() => setBookingDialog(false)} className="bg-white/10 text-white border-white/20 hover:bg-white/20">
               Cancel
             </Button>
-            <Button onClick={handleSaveBooking} disabled={submitting}>
+            <Button onClick={handleSaveBooking} disabled={submitting} className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
               {submitting ? 'Saving...' : editingBooking ? 'Update' : 'Create'}
             </Button>
           </DialogFooter>
@@ -1108,22 +1230,24 @@ export default function EduReserveDashboard() {
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialog.open} onOpenChange={(open) => setDeleteDialog({ ...deleteDialog, open })}>
-        <AlertDialogContent>
+        <AlertDialogContent className="backdrop-blur-2xl bg-slate-900/95 border border-white/20 text-white">
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-xl font-bold text-white">Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription className="text-white/70">
               This action cannot be undone. This will permanently delete the {deleteDialog.type}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+              Cancel
+            </AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (deleteDialog.type === 'facility') handleDeleteFacility(deleteDialog.id);
                 else if (deleteDialog.type === 'equipment') handleDeleteEquipment(deleteDialog.id);
                 else if (deleteDialog.type === 'booking') handleDeleteBooking(deleteDialog.id);
               }}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white border-0"
             >
               Delete
             </AlertDialogAction>

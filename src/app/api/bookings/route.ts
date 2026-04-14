@@ -1,6 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
+// Helper function to generate auto controlId
+async function generateControlId(prefix: string): Promise<string> {
+  const existing = await db.booking.findMany({
+    where: { controlId: { startsWith: prefix } },
+    select: { controlId: true },
+  });
+
+  if (existing.length === 0) return `${prefix}001`;
+
+  const maxNum = existing.reduce((max, item) => {
+    const match = item.controlId.match(/\d+/);
+    const num = match ? parseInt(match[0]) : 0;
+    return num > max ? num : max;
+  }, 0);
+
+  return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
+}
+
 // Check for time overlap between two time ranges
 function hasTimeOverlap(
   start1: string,
@@ -39,6 +57,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const {
+      controlId,
       resourceType,
       resourceId,
       resourceName,
@@ -62,6 +81,9 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
+
+    // Generate controlId if not provided
+    const finalControlId = controlId || await generateControlId('B');
 
     // Conflict detection for facilities
     if (resourceType === 'facility') {
@@ -108,6 +130,7 @@ export async function POST(request: NextRequest) {
     // Create booking
     const booking = await db.booking.create({
       data: {
+        controlId: finalControlId,
         resourceType,
         resourceId,
         resourceName,

@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 // Types
 interface Facility {
   id: string;
+  controlId: string;
   name: string;
   type: string;
   capacity: number;
@@ -30,6 +31,7 @@ interface Facility {
 
 interface Equipment {
   id: string;
+  controlId: string;
   name: string;
   category: string;
   quantity: number;
@@ -41,6 +43,7 @@ interface Equipment {
 
 interface Booking {
   id: string;
+  controlId: string;
   resourceType: string;
   resourceId: string;
   resourceName: string;
@@ -102,6 +105,7 @@ export default function EduReserveDashboard() {
 
   // Facility form state
   const [facilityForm, setFacilityForm] = useState({
+    controlId: '',
     name: '',
     type: '',
     capacity: '',
@@ -111,6 +115,7 @@ export default function EduReserveDashboard() {
 
   // Equipment form state
   const [equipmentForm, setEquipmentForm] = useState({
+    controlId: '',
     name: '',
     category: '',
     quantity: '',
@@ -119,6 +124,7 @@ export default function EduReserveDashboard() {
 
   // Booking form state
   const [bookingForm, setBookingForm] = useState({
+    controlId: '',
     resourceType: 'facility',
     resourceId: '',
     resourceName: '',
@@ -208,6 +214,7 @@ export default function EduReserveDashboard() {
   const handleEditFacility = (facility: Facility) => {
     setEditingFacility(facility);
     setFacilityForm({
+      controlId: facility.controlId,
       name: facility.name,
       type: facility.type,
       capacity: facility.capacity.toString(),
@@ -232,7 +239,7 @@ export default function EduReserveDashboard() {
   };
 
   const resetFacilityForm = () => {
-    setFacilityForm({ name: '', type: '', capacity: '', location: '', status: 'Available' });
+    setFacilityForm({ controlId: '', name: '', type: '', capacity: '', location: '', status: 'Available' });
   };
 
   // CRUD Operations for Equipment
@@ -280,6 +287,7 @@ export default function EduReserveDashboard() {
   const handleEditEquipment = (eq: Equipment) => {
     setEditingEquipment(eq);
     setEquipmentForm({
+      controlId: eq.controlId,
       name: eq.name,
       category: eq.category,
       quantity: eq.quantity.toString(),
@@ -303,7 +311,7 @@ export default function EduReserveDashboard() {
   };
 
   const resetEquipmentForm = () => {
-    setEquipmentForm({ name: '', category: '', quantity: '', condition: 'Good' });
+    setEquipmentForm({ controlId: '', name: '', category: '', quantity: '', condition: 'Good' });
   };
 
   // CRUD Operations for Bookings
@@ -347,6 +355,7 @@ export default function EduReserveDashboard() {
   const handleEditBooking = (booking: Booking) => {
     setEditingBooking(booking);
     setBookingForm({
+      controlId: booking.controlId,
       resourceType: booking.resourceType,
       resourceId: booking.resourceId,
       resourceName: booking.resourceName,
@@ -376,6 +385,7 @@ export default function EduReserveDashboard() {
 
   const resetBookingForm = () => {
     setBookingForm({
+      controlId: '',
       resourceType: 'facility',
       resourceId: '',
       resourceName: '',
@@ -572,6 +582,7 @@ export default function EduReserveDashboard() {
                   <Table>
                     <TableHeader>
                       <TableRow>
+                        <TableHead>Control ID</TableHead>
                         <TableHead>Resource</TableHead>
                         <TableHead>Type</TableHead>
                         <TableHead>Booked By</TableHead>
@@ -585,13 +596,14 @@ export default function EduReserveDashboard() {
                     <TableBody>
                       {bookings.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={8} className="text-center text-muted-foreground">
+                          <TableCell colSpan={9} className="text-center text-muted-foreground">
                             No bookings found. Create your first booking to get started.
                           </TableCell>
                         </TableRow>
                       ) : (
                         bookings.map((booking) => (
                           <TableRow key={booking.id}>
+                            <TableCell className="font-mono text-sm">{booking.controlId}</TableCell>
                             <TableCell className="font-medium">{booking.resourceName}</TableCell>
                             <TableCell>
                               <Badge variant={booking.resourceType === 'facility' ? 'default' : 'secondary'}>
@@ -655,6 +667,7 @@ export default function EduReserveDashboard() {
                   <Table>
                     <TableHeader>
                       <TableRow>
+                        <TableHead>Control ID</TableHead>
                         <TableHead>Name</TableHead>
                         <TableHead>Type</TableHead>
                         <TableHead>Capacity</TableHead>
@@ -666,13 +679,14 @@ export default function EduReserveDashboard() {
                     <TableBody>
                       {facilities.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={6} className="text-center text-muted-foreground">
+                          <TableCell colSpan={7} className="text-center text-muted-foreground">
                             No facilities found. Add your first facility to get started.
                           </TableCell>
                         </TableRow>
                       ) : (
                         facilities.map((facility) => (
                           <TableRow key={facility.id}>
+                            <TableCell className="font-mono text-sm">{facility.controlId}</TableCell>
                             <TableCell className="font-medium">{facility.name}</TableCell>
                             <TableCell>{facility.type}</TableCell>
                             <TableCell>{facility.capacity}</TableCell>
@@ -735,6 +749,7 @@ export default function EduReserveDashboard() {
                   <Table>
                     <TableHeader>
                       <TableRow>
+                        <TableHead>Control ID</TableHead>
                         <TableHead>Name</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Total Qty</TableHead>
@@ -746,13 +761,14 @@ export default function EduReserveDashboard() {
                     <TableBody>
                       {equipment.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={6} className="text-center text-muted-foreground">
+                          <TableCell colSpan={7} className="text-center text-muted-foreground">
                             No equipment found. Add your first equipment to get started.
                           </TableCell>
                         </TableRow>
                       ) : (
                         equipment.map((eq) => (
                           <TableRow key={eq.id}>
+                            <TableCell className="font-mono text-sm">{eq.controlId}</TableCell>
                             <TableCell className="font-medium">{eq.name}</TableCell>
                             <TableCell>{eq.category}</TableCell>
                             <TableCell>{eq.quantity}</TableCell>
@@ -809,6 +825,15 @@ export default function EduReserveDashboard() {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="facility-controlId">Control ID</Label>
+              <Input
+                id="facility-controlId"
+                value={facilityForm.controlId}
+                onChange={(e) => setFacilityForm({ ...facilityForm, controlId: e.target.value })}
+                placeholder="e.g., F006 (Leave empty for auto-generation)"
+              />
+            </div>
             <div className="grid gap-2">
               <Label htmlFor="facility-name">Name *</Label>
               <Input
@@ -885,6 +910,15 @@ export default function EduReserveDashboard() {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
+              <Label htmlFor="equipment-controlId">Control ID</Label>
+              <Input
+                id="equipment-controlId"
+                value={equipmentForm.controlId}
+                onChange={(e) => setEquipmentForm({ ...equipmentForm, controlId: e.target.value })}
+                placeholder="e.g., E006 (Leave empty for auto-generation)"
+              />
+            </div>
+            <div className="grid gap-2">
               <Label htmlFor="equipment-name">Name *</Label>
               <Input
                 id="equipment-name"
@@ -950,6 +984,15 @@ export default function EduReserveDashboard() {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="booking-controlId">Control ID</Label>
+              <Input
+                id="booking-controlId"
+                value={bookingForm.controlId}
+                onChange={(e) => setBookingForm({ ...bookingForm, controlId: e.target.value })}
+                placeholder="e.g., B001 (Leave empty for auto-generation)"
+              />
+            </div>
             <div className="grid gap-2">
               <Label htmlFor="booking-resource-type">Resource Type *</Label>
               <Select

@@ -12,6 +12,7 @@ datasource db {
 
 model Facility {
   id        String   @id @default(cuid())
+  controlId String   @unique
   name      String
   type      String
   capacity  Int
@@ -19,11 +20,11 @@ model Facility {
   status    String   @default("Available") // "Available", "Under Maintenance", "Booked"
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  bookings  Booking[]
 }
 
 model Equipment {
   id                String   @id @default(cuid())
+  controlId         String   @unique
   name              String
   category          String
   quantity          Int
@@ -31,11 +32,11 @@ model Equipment {
   condition         String   @default("Good")
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
-  bookings          Booking[]
 }
 
 model Booking {
   id           String    @id @default(cuid())
+  controlId    String    @unique
   resourceType String    // "facility" or "equipment"
   resourceId   String
   resourceName String
@@ -47,6 +48,4 @@ model Booking {
   status       String    @default("Confirmed")
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
-  facility     Facility? @relation(fields: [resourceId], references: [id])
-  equipment    Equipment? @relation(fields: [resourceId], references: [id])
 }

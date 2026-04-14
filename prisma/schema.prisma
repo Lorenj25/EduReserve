@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,20 +10,43 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model Facility {
   id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
+  name      String
+  type      String
+  capacity  Int
+  location  String
+  status    String   @default("Available") // "Available", "Under Maintenance", "Booked"
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  bookings  Booking[]
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Equipment {
+  id                String   @id @default(cuid())
+  name              String
+  category          String
+  quantity          Int
+  availableQuantity Int
+  condition         String   @default("Good")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  bookings          Booking[]
+}
+
+model Booking {
+  id           String    @id @default(cuid())
+  resourceType String    // "facility" or "equipment"
+  resourceId   String
+  resourceName String
+  bookedBy     String
+  purpose      String
+  date         String
+  startTime    String
+  endTime      String
+  status       String    @default("Confirmed")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  facility     Facility? @relation(fields: [resourceId], references: [id])
+  equipment    Equipment? @relation(fields: [resourceId], references: [id])
 }
